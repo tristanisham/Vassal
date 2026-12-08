@@ -23,7 +23,7 @@ fn main() {
             &"--dir" => argv[2].to_string(),
             _ => "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Crusader Kings III".to_string(),
         };
-        let target: String = format!("{}/AppData/Local/Vassal/", env!("USERPROFILE"));
+        let target: String = format!("{}/AppData/Local/Vassal/", env::var("USERPROFILE").unwrap_or_default());
         //TODO: Add config file
 
         let program_files = Path::new(&target);

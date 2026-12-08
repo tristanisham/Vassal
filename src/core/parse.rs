@@ -80,13 +80,14 @@ pub mod Organization{
                 target: match targ {
                     Some(TargetType::Directory) => TargetType::Directory,
                     Some(TargetType::File) => TargetType::File,
+                    None => panic!("Unknown manifest entry type: {}", target[0]),
                 },
-                path: format!("{}/{}"),
-
+                path: format!("{}/{}", dir, target.get(1).copied().unwrap_or_default()),
+                sub_dir: false,
             }
         }
     }
 }
 
-todo!("Implement struct for each field in settings file so no more parsing and we can begin checksum work");
+// TODO: Implement struct for each field in settings file so no more parsing and we can begin checksum work
 
